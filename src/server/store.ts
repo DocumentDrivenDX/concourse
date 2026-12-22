@@ -1,5 +1,6 @@
 import type { D1Database } from '@cloudflare/workers-types';
 import { Problem, type Comment, type CommentInput, type CommentPage, type Principal } from '../shared/types.ts';
+import type { CommentRepository } from './ports.ts';
 export type Connection = Pick<D1Database, 'prepare'>;
 interface Row {
   id: number; payload: string; resource: string; anchor: string; revision: string;
@@ -9,9 +10,10 @@ function publicComment(row: Row): Comment {
   return { id: row.id, resource: row.resource, anchor: row.anchor, revision: row.revision,
     quote: row.quote, body: row.body, author: row.author, createdAt: row.created_at, parentId: row.parent_id, ...(row.thread_id ? { threadId: row.thread_id } : {}) };
 }
-export class CommentStore {
+export class CommentStore implements CommentRepository {
   constructor(private db: Connection) {}
-  async list(site: string, resource: string, anchor: string, before?: number): Promise<CommentPage> {
+  // Membership is checked by the HTTP application against configured sites before this runs.
+  async list(site: string, _principal: Principal, resource: string, anchor: string, before?: number): Promise<CommentPage> {
     const rows = await this.db.prepare('SELECT c.*,m.root_id thread_id FROM comments c JOIN thread_members m ON m.comment_id=c.id WHERE c.site = ? AND c.resource = ? AND c.anchor = ? AND c.id < ? ORDER BY c.id DESC LIMIT 51')
       .bind(site, resource, anchor, before ?? Number.MAX_SAFE_INTEGER).all<Row>();
     const more = rows.results.length > 50;

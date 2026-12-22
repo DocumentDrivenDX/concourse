@@ -73,6 +73,11 @@ There is no production debug-login option. Use the small [Terraform foundation](
 owner-selected `helix.synaptiq.tools` target. `cloudflare:prepare` works offline;
 `cloudflare:deploy` requires a reviewed release digest and never runs migrations.
 
+The proposed batten host profile ([SD-009](docs/helix/02-design/solution-designs/SD-009-batten-host-profile.md))
+runs the comment API on batten's local host with fabricated identities. It needs
+Python 3.11 to 3.13 and `uv`; `bun run test:batten` runs the CONTRACT-001 suite
+against it. Databricks hosting is not built.
+
 Install the repository pre-commit gate with `git config core.hooksPath .githooks`.
 Use the installed HELIX catalog; methodology templates are not vendored here.
 

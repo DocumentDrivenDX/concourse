@@ -35,6 +35,10 @@ test('module boundary gate rejects a real forbidden import negative control', as
     await writeFile(join(root, 'src/client/bad.ts'), "import type { Comment } from '../shared/types.ts';");
     await writeFile(join(root, 'src/server/management/bad.ts'), "import type { ManagementRepository } from '../../shared/management.ts';");
     expect((await violations(root)).length).toBe(1);
-
+    await mkdir(join(root, 'src/server/batten'), { recursive: true });
+    await writeFile(join(root, 'src/server/batten/bad.ts'), "import { CommentStore } from '../store.ts';\nimport type { D1Database } from '@cloudflare/workers-types';");
+    expect((await violations(root)).length).toBe(3);
+    await writeFile(join(root, 'src/server/batten/bad.ts'), "import type { CommentRepository } from '../ports.ts';\nimport { Problem } from '../../shared/types.ts';");
+    expect((await violations(root)).length).toBe(1);
   } finally { await rm(root, { recursive: true }); }
 });

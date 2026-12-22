@@ -1,6 +1,6 @@
 import { Problem, type Principal, type Site } from '../shared/types.ts';
 import { commentInput, integer, readJson, text, feedbackInput } from '../shared/validation.ts';
-import { type CommentStore } from './store.ts';
+import type { CommentRepository } from './ports.ts';
 import type { FeedbackStore } from './feedback.ts';
 import type { ManagementRepository } from '../shared/management.ts';
 import { management, admit, capabilities } from './management/application.ts';
@@ -9,7 +9,7 @@ import { siteFor } from './config.ts';
 export interface Dependencies {
   sites: Site[];
   authenticate(request: Request, site: Site): Promise<Principal>;
-  store: CommentStore;
+  store: CommentRepository;
   feedback: FeedbackStore;
   management?: ManagementRepository;
   adminAssets?: Record<string, AdminAsset>;
@@ -43,16 +43,16 @@ function login(url: URL, site: Site): Response {
   return new Response(null, { status: 303, headers: { location: target.href,
     'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } });
 }
-async function list(url: URL, store: CommentStore, site: Site): Promise<Response> {
+async function list(url: URL, store: CommentRepository, site: Site, principal: Principal): Promise<Response> {
   const resource = text(url.searchParams.get('resource'), 512), anchor = text(url.searchParams.get('anchor'), 512);
   const cursor = url.searchParams.get('before');
   const before = cursor === null ? undefined : integer(Number(cursor));
-  return json(await store.list(site.id, resource, anchor, before));
+  return json(await store.list(site.id, principal, resource, anchor, before));
 }
 
 async function read(request: Request, deps: Dependencies, site: Site, principal: Principal, path: string): Promise<Response> {
   const url = new URL(request.url);
-  if (path === '/__concourse/comments') return list(url, deps.store, site);
+  if (path === '/__concourse/comments') return list(url, deps.store, site, principal);
   if (path !== '/__concourse/feedback') throw new Problem(404, 'Unknown route');
   if (!site.maintainers?.includes(principal.email)) throw new Problem(403, 'Maintainer access required');
   const before = url.searchParams.get('before');

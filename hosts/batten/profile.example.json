@@ -1,0 +1,9 @@
+{
+  "port": 8840,
+  "sites": ["guide"],
+  "people": {"reader-1": "Reader One", "reader-2": "Reader Two"},
+  "groups": {"guide-members": ["reader-1", "reader-2"]},
+  "grants": [
+    {"id": "guide-members", "subject_kind": "group", "subject": "guide-members", "action": "*", "resource_kind": "site", "resource_id": "guide", "effect": "allow"}
+  ]
+}
