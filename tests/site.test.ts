@@ -1,6 +1,8 @@
 import { test, expect } from 'bun:test';
+import { requireBuilt } from './built.ts';
 const hash = (value: string | Uint8Array) => new Bun.CryptoHasher('sha256').update(value).digest('hex');
 test('microsite links, revision identity, asset inventory and independently reviewed guide sources stay current', async () => {
+  await requireBuilt('dist/site/build.json');
   const manifest = await Bun.file('dist/site/build.json').json();
   for (const name of ['index.html', 'guide.html', 'hosting.html']) {
     const source = await Bun.file(`site/${name}`).text(), built = await Bun.file(`dist/site/${name}`).text();
