@@ -48,3 +48,7 @@ defines dedicated feedback/discussion search, review and dashboard views.
 [CONTRACT-003](02-design/contracts/CONTRACT-003-maintainer-workspace.md) owns the
 query and triage API. Implementation and local verification are recorded in the
 [build plan](04-build/first-slices-plan.md); production rollout is separately authorized.
+
+[Batten host profile design](02-design/solution-designs/SD-009-batten-host-profile.md)
+(proposed) runs CONTRACT-001's comment API on batten's local host (CB1). Databricks,
+feedback, the workspace and thread migration are later steps.

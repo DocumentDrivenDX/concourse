@@ -12,3 +12,9 @@ dist/
 *.tfplan
 *.tfstate*
 test-results/
+
+# batten host profile (Python)
+hosts/batten/.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/

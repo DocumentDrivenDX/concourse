@@ -1,5 +1,5 @@
 import { test, expect } from 'bun:test';
-import { fixture, input, token, site, resolver } from './helpers.ts';
+import { fixture, input, token, site, resolver, profile } from './helpers.ts';
 import { sites } from '../src/server/config.ts';
 import { authenticate } from '../src/server/auth.ts';
 import { commentInput } from '../src/shared/validation.ts';
@@ -23,7 +23,7 @@ test('same retry payload is one native row; changed body conflicts @covers US-00
   const f = await fixture(), value = input();
   const results = await Promise.all([f.post(value), f.post(value), f.post(value)]);
   expect(results.map(r => r.status).sort()).toEqual([200,200,201]);
-  expect((f.db.query('SELECT count(*) AS n FROM comments').get() as { n: number }).n).toBe(1);
+  expect(await f.count(value.resource, value.anchor)).toBe(1);
   const changed = await f.post({ ...value, body: 'Changed input' }); expect(changed.status).toBe(409);
   f.db.close();
 });
@@ -63,7 +63,9 @@ test('revision context survives and keyset pagination returns every row once @co
   const f = await fixture();
   for (let n = 0; n < 55; n++) expect((await f.post(input({ revision: n ? 'v2' : 'v1' }))).status).toBe(201);
   const first = await (await f.call('comments?resource=reference%2Fkeys.md&anchor=equality')).json();
-  expect(first.comments).toHaveLength(50); expect(first.next).toBe(6);
+  expect(first.comments).toHaveLength(50); expect(first.next).toBe(first.comments[0].id);
+  // D1 identifiers are a sequence; batten's are stable per retry key and ordered by creation.
+  if (profile === 'native') expect(first.next).toBe(6);
   const second = await (await f.call(`comments?resource=reference%2Fkeys.md&anchor=equality&before=${first.next}`)).json();
   expect(second.comments).toHaveLength(5); expect(second.next).toBeNull(); expect(second.comments[0].revision).toBe('v1');
   expect(new Set([...first.comments, ...second.comments].map(c => c.id)).size).toBe(55);

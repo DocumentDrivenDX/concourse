@@ -1,0 +1,1493 @@
+{
+ "umf": "0.10.0",
+ "id": "novirhyza.concourse",
+ "title": "Concourse section comments",
+ "vocabularies": {
+  "umf.tables": {
+   "version": "0.1.0"
+  }
+ },
+ "modules": [
+  {
+   "id": "concourse",
+   "namespace": "novirhyza.concourse",
+   "elements": [
+    {
+     "id": "id",
+     "kind": "field",
+     "name": "id",
+     "scalarType": "integer",
+     "cardinality": "one",
+     "nullability": "required",
+     "extensions": {}
+    },
+    {
+     "id": "site",
+     "kind": "field",
+     "name": "site",
+     "scalarType": "string",
+     "cardinality": "one",
+     "nullability": "required",
+     "extensions": {}
+    },
+    {
+     "id": "subject",
+     "kind": "field",
+     "name": "subject",
+     "scalarType": "string",
+     "cardinality": "one",
+     "nullability": "required",
+     "extensions": {}
+    },
+    {
+     "id": "payload",
+     "kind": "field",
+     "name": "payload",
+     "scalarType": "string",
+     "cardinality": "one",
+     "nullability": "required",
+     "extensions": {}
+    },
+    {
+     "id": "resource",
+     "kind": "field",
+     "name": "resource",
+     "scalarType": "string",
+     "cardinality": "one",
+     "nullability": "required",
+     "extensions": {}
+    },
+    {
+     "id": "anchor",
+     "kind": "field",
+     "name": "anchor",
+     "scalarType": "string",
+     "cardinality": "one",
+     "nullability": "required",
+     "extensions": {}
+    },
+    {
+     "id": "revision",
+     "kind": "field",
+     "name": "revision",
+     "scalarType": "string",
+     "cardinality": "one",
+     "nullability": "required",
+     "extensions": {}
+    },
+    {
+     "id": "quote",
+     "kind": "field",
+     "name": "quote",
+     "scalarType": "string",
+     "cardinality": "one",
+     "nullability": "required",
+     "extensions": {}
+    },
+    {
+     "id": "body",
+     "kind": "field",
+     "name": "body",
+     "scalarType": "string",
+     "cardinality": "one",
+     "nullability": "required",
+     "extensions": {}
+    },
+    {
+     "id": "author",
+     "kind": "field",
+     "name": "author",
+     "scalarType": "string",
+     "cardinality": "one",
+     "nullability": "required",
+     "extensions": {}
+    },
+    {
+     "id": "created_at",
+     "kind": "field",
+     "name": "created_at",
+     "scalarType": "timestamp",
+     "cardinality": "one",
+     "nullability": "required",
+     "extensions": {}
+    },
+    {
+     "id": "parent_id",
+     "kind": "field",
+     "name": "parent_id",
+     "scalarType": "integer",
+     "cardinality": "one",
+     "nullability": "absent-allowed",
+     "extensions": {}
+    },
+    {
+     "id": "Comment",
+     "kind": "record",
+     "name": "Comment",
+     "members": [
+      {
+       "module": "concourse",
+       "element": "id"
+      },
+      {
+       "module": "concourse",
+       "element": "site"
+      },
+      {
+       "module": "concourse",
+       "element": "subject"
+      },
+      {
+       "module": "concourse",
+       "element": "payload"
+      },
+      {
+       "module": "concourse",
+       "element": "resource"
+      },
+      {
+       "module": "concourse",
+       "element": "anchor"
+      },
+      {
+       "module": "concourse",
+       "element": "revision"
+      },
+      {
+       "module": "concourse",
+       "element": "quote"
+      },
+      {
+       "module": "concourse",
+       "element": "body"
+      },
+      {
+       "module": "concourse",
+       "element": "author"
+      },
+      {
+       "module": "concourse",
+       "element": "created_at"
+      },
+      {
+       "module": "concourse",
+       "element": "parent_id"
+      }
+     ],
+     "keys": [
+      {
+       "id": "primary",
+       "name": "primary",
+       "fields": [
+        {
+         "module": "concourse",
+         "element": "id"
+        }
+       ],
+       "primary": true
+      },
+      {
+       "id": "context",
+       "name": "context",
+       "fields": [
+        {
+         "module": "concourse",
+         "element": "id"
+        },
+        {
+         "module": "concourse",
+         "element": "site"
+        },
+        {
+         "module": "concourse",
+         "element": "resource"
+        },
+        {
+         "module": "concourse",
+         "element": "anchor"
+        }
+       ],
+       "primary": false
+      }
+     ],
+     "extensions": {}
+    },
+    {
+     "id": "entitlement_id",
+     "kind": "field",
+     "name": "entitlement_id",
+     "scalarType": "string",
+     "cardinality": "one",
+     "nullability": "required",
+     "extensions": {}
+    },
+    {
+     "id": "entitlement_subject_kind",
+     "kind": "field",
+     "name": "entitlement_subject_kind",
+     "scalarType": "string",
+     "cardinality": "one",
+     "nullability": "required",
+     "extensions": {}
+    },
+    {
+     "id": "entitlement_subject",
+     "kind": "field",
+     "name": "entitlement_subject",
+     "scalarType": "string",
+     "cardinality": "one",
+     "nullability": "required",
+     "extensions": {}
+    },
+    {
+     "id": "entitlement_action",
+     "kind": "field",
+     "name": "entitlement_action",
+     "scalarType": "string",
+     "cardinality": "one",
+     "nullability": "required",
+     "extensions": {}
+    },
+    {
+     "id": "entitlement_resource_kind",
+     "kind": "field",
+     "name": "entitlement_resource_kind",
+     "scalarType": "string",
+     "cardinality": "one",
+     "nullability": "required",
+     "extensions": {}
+    },
+    {
+     "id": "entitlement_resource_id",
+     "kind": "field",
+     "name": "entitlement_resource_id",
+     "scalarType": "string",
+     "cardinality": "one",
+     "nullability": "required",
+     "extensions": {}
+    },
+    {
+     "id": "entitlement_effect",
+     "kind": "field",
+     "name": "entitlement_effect",
+     "scalarType": "string",
+     "cardinality": "one",
+     "nullability": "required",
+     "extensions": {}
+    },
+    {
+     "id": "entitlement_expires_at",
+     "kind": "field",
+     "name": "entitlement_expires_at",
+     "scalarType": "timestamp",
+     "cardinality": "one",
+     "nullability": "absent-allowed",
+     "extensions": {}
+    },
+    {
+     "id": "Entitlement",
+     "kind": "record",
+     "name": "Entitlement",
+     "members": [
+      {
+       "module": "concourse",
+       "element": "entitlement_id"
+      },
+      {
+       "module": "concourse",
+       "element": "entitlement_subject_kind"
+      },
+      {
+       "module": "concourse",
+       "element": "entitlement_subject"
+      },
+      {
+       "module": "concourse",
+       "element": "entitlement_action"
+      },
+      {
+       "module": "concourse",
+       "element": "entitlement_resource_kind"
+      },
+      {
+       "module": "concourse",
+       "element": "entitlement_resource_id"
+      },
+      {
+       "module": "concourse",
+       "element": "entitlement_effect"
+      },
+      {
+       "module": "concourse",
+       "element": "entitlement_expires_at"
+      }
+     ],
+     "keys": [
+      {
+       "id": "primary",
+       "name": "primary",
+       "fields": [
+        {
+         "module": "concourse",
+         "element": "entitlement_id"
+        }
+       ],
+       "primary": true
+      }
+     ],
+     "extensions": {}
+    }
+   ],
+   "extensions": {
+    "umf.tables": {
+     "profile": "postgresql18/0.1",
+     "tables": [
+      {
+       "id": "comments",
+       "record": {
+        "module": "concourse",
+        "element": "Comment"
+       },
+       "name": "comments",
+       "columns": [
+        {
+         "field": {
+          "module": "concourse",
+          "element": "id"
+         },
+         "name": "id",
+         "nativeType": {
+          "kind": "int8"
+         },
+         "immutable": true
+        },
+        {
+         "field": {
+          "module": "concourse",
+          "element": "site"
+         },
+         "name": "site",
+         "nativeType": {
+          "kind": "text"
+         },
+         "immutable": true
+        },
+        {
+         "field": {
+          "module": "concourse",
+          "element": "subject"
+         },
+         "name": "subject",
+         "nativeType": {
+          "kind": "text"
+         },
+         "immutable": true
+        },
+        {
+         "field": {
+          "module": "concourse",
+          "element": "payload"
+         },
+         "name": "payload",
+         "nativeType": {
+          "kind": "text"
+         },
+         "immutable": true
+        },
+        {
+         "field": {
+          "module": "concourse",
+          "element": "resource"
+         },
+         "name": "resource",
+         "nativeType": {
+          "kind": "text"
+         },
+         "immutable": true
+        },
+        {
+         "field": {
+          "module": "concourse",
+          "element": "anchor"
+         },
+         "name": "anchor",
+         "nativeType": {
+          "kind": "text"
+         },
+         "immutable": true
+        },
+        {
+         "field": {
+          "module": "concourse",
+          "element": "revision"
+         },
+         "name": "revision",
+         "nativeType": {
+          "kind": "text"
+         },
+         "immutable": true
+        },
+        {
+         "field": {
+          "module": "concourse",
+          "element": "quote"
+         },
+         "name": "quote",
+         "nativeType": {
+          "kind": "text"
+         },
+         "immutable": true
+        },
+        {
+         "field": {
+          "module": "concourse",
+          "element": "body"
+         },
+         "name": "body",
+         "nativeType": {
+          "kind": "text"
+         },
+         "immutable": true
+        },
+        {
+         "field": {
+          "module": "concourse",
+          "element": "author"
+         },
+         "name": "author",
+         "nativeType": {
+          "kind": "text"
+         },
+         "immutable": true
+        },
+        {
+         "field": {
+          "module": "concourse",
+          "element": "created_at"
+         },
+         "name": "created_at",
+         "nativeType": {
+          "kind": "timestamptz"
+         },
+         "immutable": true,
+         "default": {
+          "kind": "currentTimestamp"
+         }
+        },
+        {
+         "field": {
+          "module": "concourse",
+          "element": "parent_id"
+         },
+         "name": "parent_id",
+         "nativeType": {
+          "kind": "int8"
+         },
+         "immutable": true
+        }
+       ],
+       "indexes": [
+        {
+         "id": "comments_context",
+         "name": "comments_context",
+         "fields": [
+          {
+           "module": "concourse",
+           "element": "site"
+          },
+          {
+           "module": "concourse",
+           "element": "resource"
+          },
+          {
+           "module": "concourse",
+           "element": "anchor"
+          },
+          {
+           "module": "concourse",
+           "element": "created_at"
+          },
+          {
+           "module": "concourse",
+           "element": "id"
+          }
+         ],
+         "unique": false,
+         "include": []
+        }
+       ],
+       "checks": [],
+       "foreignKeys": [
+        {
+         "id": "comments_parent",
+         "name": "comments_parent",
+         "fields": [
+          {
+           "module": "concourse",
+           "element": "parent_id"
+          },
+          {
+           "module": "concourse",
+           "element": "site"
+          },
+          {
+           "module": "concourse",
+           "element": "resource"
+          },
+          {
+           "module": "concourse",
+           "element": "anchor"
+          }
+         ],
+         "target": {
+          "record": {
+           "module": "concourse",
+           "element": "Comment"
+          },
+          "key": "context"
+         },
+         "onUpdate": "restrict",
+         "onDelete": "restrict",
+         "deferrable": false
+        }
+       ],
+       "policy": {
+        "mode": "native-rls",
+        "person": {
+         "select": {
+          "kind": "allow"
+         },
+         "insert": {
+          "kind": "owner",
+          "field": {
+           "module": "concourse",
+           "element": "subject"
+          }
+         },
+         "update": {
+          "kind": "deny"
+         },
+         "delete": {
+          "kind": "deny"
+         }
+        },
+        "batch": {
+         "select": {
+          "kind": "deny"
+         },
+         "insert": {
+          "kind": "deny"
+         },
+         "update": {
+          "kind": "deny"
+         },
+         "delete": {
+          "kind": "deny"
+         }
+        }
+       }
+      },
+      {
+       "id": "entitlements",
+       "record": {
+        "module": "concourse",
+        "element": "Entitlement"
+       },
+       "name": "entitlements",
+       "columns": [
+        {
+         "field": {
+          "module": "concourse",
+          "element": "entitlement_id"
+         },
+         "name": "id",
+         "nativeType": {
+          "kind": "text"
+         }
+        },
+        {
+         "field": {
+          "module": "concourse",
+          "element": "entitlement_subject_kind"
+         },
+         "name": "subject_kind",
+         "nativeType": {
+          "kind": "text"
+         }
+        },
+        {
+         "field": {
+          "module": "concourse",
+          "element": "entitlement_subject"
+         },
+         "name": "subject",
+         "nativeType": {
+          "kind": "text"
+         }
+        },
+        {
+         "field": {
+          "module": "concourse",
+          "element": "entitlement_action"
+         },
+         "name": "action",
+         "nativeType": {
+          "kind": "text"
+         }
+        },
+        {
+         "field": {
+          "module": "concourse",
+          "element": "entitlement_resource_kind"
+         },
+         "name": "resource_kind",
+         "nativeType": {
+          "kind": "text"
+         }
+        },
+        {
+         "field": {
+          "module": "concourse",
+          "element": "entitlement_resource_id"
+         },
+         "name": "resource_id",
+         "nativeType": {
+          "kind": "text"
+         }
+        },
+        {
+         "field": {
+          "module": "concourse",
+          "element": "entitlement_effect"
+         },
+         "name": "effect",
+         "nativeType": {
+          "kind": "text"
+         }
+        },
+        {
+         "field": {
+          "module": "concourse",
+          "element": "entitlement_expires_at"
+         },
+         "name": "expires_at",
+         "nativeType": {
+          "kind": "timestamptz"
+         }
+        }
+       ],
+       "indexes": [],
+       "checks": [
+        {
+         "id": "entitlement_subject_kind",
+         "name": "entitlement_subject_kind",
+         "expression": {
+          "op": "in",
+          "arg": {
+           "op": "field",
+           "field": {
+            "module": "concourse",
+            "element": "entitlement_subject_kind"
+           }
+          },
+          "values": [
+           {
+            "string": "person"
+           },
+           {
+            "string": "group"
+           }
+          ]
+         }
+        },
+        {
+         "id": "entitlement_action",
+         "name": "entitlement_action",
+         "expression": {
+          "op": "in",
+          "arg": {
+           "op": "field",
+           "field": {
+            "module": "concourse",
+            "element": "entitlement_action"
+           }
+          },
+          "values": [
+           {
+            "string": "read"
+           },
+           {
+            "string": "comment"
+           },
+           {
+            "string": "*"
+           }
+          ]
+         }
+        },
+        {
+         "id": "entitlement_resource_kind",
+         "name": "entitlement_resource_kind",
+         "expression": {
+          "op": "in",
+          "arg": {
+           "op": "field",
+           "field": {
+            "module": "concourse",
+            "element": "entitlement_resource_kind"
+           }
+          },
+          "values": [
+           {
+            "string": "site"
+           }
+          ]
+         }
+        },
+        {
+         "id": "entitlement_effect",
+         "name": "entitlement_effect",
+         "expression": {
+          "op": "in",
+          "arg": {
+           "op": "field",
+           "field": {
+            "module": "concourse",
+            "element": "entitlement_effect"
+           }
+          },
+          "values": [
+           {
+            "string": "allow"
+           },
+           {
+            "string": "deny"
+           }
+          ]
+         }
+        }
+       ],
+       "foreignKeys": [],
+       "policy": {
+        "mode": "native-rls",
+        "person": {
+         "select": {
+          "kind": "deny"
+         },
+         "insert": {
+          "kind": "deny"
+         },
+         "update": {
+          "kind": "deny"
+         },
+         "delete": {
+          "kind": "deny"
+         }
+        },
+        "batch": {
+         "select": {
+          "kind": "allow"
+         },
+         "insert": {
+          "kind": "deny"
+         },
+         "update": {
+          "kind": "deny"
+         },
+         "delete": {
+          "kind": "deny"
+         }
+        }
+       }
+      }
+     ],
+     "seedSets": [],
+     "commands": [
+      {
+       "version": "umf.table-operation/0.1",
+       "id": "get_comment",
+       "parameters": [
+        {
+         "id": "site",
+         "field": {
+          "module": "concourse",
+          "element": "site"
+         }
+        },
+        {
+         "id": "id",
+         "field": {
+          "module": "concourse",
+          "element": "id"
+         }
+        }
+       ],
+       "consistency": "statement",
+       "replay": "none",
+       "body": {
+        "kind": "read",
+        "table": "comments",
+        "fields": [
+         {
+          "module": "concourse",
+          "element": "id"
+         },
+         {
+          "module": "concourse",
+          "element": "site"
+         },
+         {
+          "module": "concourse",
+          "element": "resource"
+         },
+         {
+          "module": "concourse",
+          "element": "anchor"
+         },
+         {
+          "module": "concourse",
+          "element": "revision"
+         },
+         {
+          "module": "concourse",
+          "element": "quote"
+         },
+         {
+          "module": "concourse",
+          "element": "body"
+         },
+         {
+          "module": "concourse",
+          "element": "author"
+         },
+         {
+          "module": "concourse",
+          "element": "created_at"
+         },
+         {
+          "module": "concourse",
+          "element": "parent_id"
+         },
+         {
+          "module": "concourse",
+          "element": "payload"
+         }
+        ],
+        "where": {
+         "op": "and",
+         "args": [
+          {
+           "op": "eq",
+           "field": {
+            "module": "concourse",
+            "element": "site"
+           },
+           "value": {
+            "kind": "parameter",
+            "parameter": "site"
+           }
+          },
+          {
+           "op": "eq",
+           "field": {
+            "module": "concourse",
+            "element": "id"
+           },
+           "value": {
+            "kind": "parameter",
+            "parameter": "id"
+           }
+          }
+         ]
+        },
+        "orderBy": [
+         {
+          "field": {
+           "module": "concourse",
+           "element": "created_at"
+          },
+          "direction": "desc"
+         },
+         {
+          "field": {
+           "module": "concourse",
+           "element": "id"
+          },
+          "direction": "desc"
+         }
+        ],
+        "result": "many",
+        "maxRows": 1
+       }
+      },
+      {
+       "version": "umf.table-operation/0.1",
+       "id": "list_comments",
+       "parameters": [
+        {
+         "id": "site",
+         "field": {
+          "module": "concourse",
+          "element": "site"
+         }
+        },
+        {
+         "id": "resource",
+         "field": {
+          "module": "concourse",
+          "element": "resource"
+         }
+        },
+        {
+         "id": "anchor",
+         "field": {
+          "module": "concourse",
+          "element": "anchor"
+         }
+        }
+       ],
+       "consistency": "statement",
+       "replay": "none",
+       "body": {
+        "kind": "read",
+        "table": "comments",
+        "fields": [
+         {
+          "module": "concourse",
+          "element": "id"
+         },
+         {
+          "module": "concourse",
+          "element": "site"
+         },
+         {
+          "module": "concourse",
+          "element": "resource"
+         },
+         {
+          "module": "concourse",
+          "element": "anchor"
+         },
+         {
+          "module": "concourse",
+          "element": "revision"
+         },
+         {
+          "module": "concourse",
+          "element": "quote"
+         },
+         {
+          "module": "concourse",
+          "element": "body"
+         },
+         {
+          "module": "concourse",
+          "element": "author"
+         },
+         {
+          "module": "concourse",
+          "element": "created_at"
+         },
+         {
+          "module": "concourse",
+          "element": "parent_id"
+         },
+         {
+          "module": "concourse",
+          "element": "payload"
+         }
+        ],
+        "where": {
+         "op": "and",
+         "args": [
+          {
+           "op": "eq",
+           "field": {
+            "module": "concourse",
+            "element": "site"
+           },
+           "value": {
+            "kind": "parameter",
+            "parameter": "site"
+           }
+          },
+          {
+           "op": "eq",
+           "field": {
+            "module": "concourse",
+            "element": "resource"
+           },
+           "value": {
+            "kind": "parameter",
+            "parameter": "resource"
+           }
+          },
+          {
+           "op": "eq",
+           "field": {
+            "module": "concourse",
+            "element": "anchor"
+           },
+           "value": {
+            "kind": "parameter",
+            "parameter": "anchor"
+           }
+          }
+         ]
+        },
+        "orderBy": [
+         {
+          "field": {
+           "module": "concourse",
+           "element": "created_at"
+          },
+          "direction": "desc"
+         },
+         {
+          "field": {
+           "module": "concourse",
+           "element": "id"
+          },
+          "direction": "desc"
+         }
+        ],
+        "result": "page",
+        "cursorKey": "primary",
+        "maxRows": 51
+       }
+      },
+      {
+       "version": "umf.table-operation/0.1",
+       "id": "list_comments_before",
+       "parameters": [
+        {
+         "id": "site",
+         "field": {
+          "module": "concourse",
+          "element": "site"
+         }
+        },
+        {
+         "id": "resource",
+         "field": {
+          "module": "concourse",
+          "element": "resource"
+         }
+        },
+        {
+         "id": "anchor",
+         "field": {
+          "module": "concourse",
+          "element": "anchor"
+         }
+        },
+        {
+         "id": "created_at",
+         "field": {
+          "module": "concourse",
+          "element": "created_at"
+         }
+        },
+        {
+         "id": "before_id",
+         "field": {
+          "module": "concourse",
+          "element": "id"
+         }
+        }
+       ],
+       "consistency": "statement",
+       "replay": "none",
+       "body": {
+        "kind": "read",
+        "table": "comments",
+        "fields": [
+         {
+          "module": "concourse",
+          "element": "id"
+         },
+         {
+          "module": "concourse",
+          "element": "site"
+         },
+         {
+          "module": "concourse",
+          "element": "resource"
+         },
+         {
+          "module": "concourse",
+          "element": "anchor"
+         },
+         {
+          "module": "concourse",
+          "element": "revision"
+         },
+         {
+          "module": "concourse",
+          "element": "quote"
+         },
+         {
+          "module": "concourse",
+          "element": "body"
+         },
+         {
+          "module": "concourse",
+          "element": "author"
+         },
+         {
+          "module": "concourse",
+          "element": "created_at"
+         },
+         {
+          "module": "concourse",
+          "element": "parent_id"
+         },
+         {
+          "module": "concourse",
+          "element": "payload"
+         }
+        ],
+        "where": {
+         "op": "and",
+         "args": [
+          {
+           "op": "eq",
+           "field": {
+            "module": "concourse",
+            "element": "site"
+           },
+           "value": {
+            "kind": "parameter",
+            "parameter": "site"
+           }
+          },
+          {
+           "op": "eq",
+           "field": {
+            "module": "concourse",
+            "element": "resource"
+           },
+           "value": {
+            "kind": "parameter",
+            "parameter": "resource"
+           }
+          },
+          {
+           "op": "eq",
+           "field": {
+            "module": "concourse",
+            "element": "anchor"
+           },
+           "value": {
+            "kind": "parameter",
+            "parameter": "anchor"
+           }
+          },
+          {
+           "op": "or",
+           "args": [
+            {
+             "op": "lt",
+             "field": {
+              "module": "concourse",
+              "element": "created_at"
+             },
+             "value": {
+              "kind": "parameter",
+              "parameter": "created_at"
+             }
+            },
+            {
+             "op": "and",
+             "args": [
+              {
+               "op": "eq",
+               "field": {
+                "module": "concourse",
+                "element": "created_at"
+               },
+               "value": {
+                "kind": "parameter",
+                "parameter": "created_at"
+               }
+              },
+              {
+               "op": "lt",
+               "field": {
+                "module": "concourse",
+                "element": "id"
+               },
+               "value": {
+                "kind": "parameter",
+                "parameter": "before_id"
+               }
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        "orderBy": [
+         {
+          "field": {
+           "module": "concourse",
+           "element": "created_at"
+          },
+          "direction": "desc"
+         },
+         {
+          "field": {
+           "module": "concourse",
+           "element": "id"
+          },
+          "direction": "desc"
+         }
+        ],
+        "result": "page",
+        "cursorKey": "primary",
+        "maxRows": 51
+       }
+      },
+      {
+       "version": "umf.table-operation/0.1",
+       "id": "insert_comment",
+       "parameters": [
+        {
+         "id": "id",
+         "field": {
+          "module": "concourse",
+          "element": "id"
+         }
+        },
+        {
+         "id": "site",
+         "field": {
+          "module": "concourse",
+          "element": "site"
+         }
+        },
+        {
+         "id": "payload",
+         "field": {
+          "module": "concourse",
+          "element": "payload"
+         }
+        },
+        {
+         "id": "resource",
+         "field": {
+          "module": "concourse",
+          "element": "resource"
+         }
+        },
+        {
+         "id": "anchor",
+         "field": {
+          "module": "concourse",
+          "element": "anchor"
+         }
+        },
+        {
+         "id": "revision",
+         "field": {
+          "module": "concourse",
+          "element": "revision"
+         }
+        },
+        {
+         "id": "quote",
+         "field": {
+          "module": "concourse",
+          "element": "quote"
+         }
+        },
+        {
+         "id": "body",
+         "field": {
+          "module": "concourse",
+          "element": "body"
+         }
+        },
+        {
+         "id": "author",
+         "field": {
+          "module": "concourse",
+          "element": "author"
+         }
+        },
+        {
+         "id": "parent_id",
+         "field": {
+          "module": "concourse",
+          "element": "parent_id"
+         }
+        }
+       ],
+       "consistency": "transaction",
+       "replay": "caller-key-required",
+       "body": {
+        "kind": "insert",
+        "table": "comments",
+        "values": [
+         {
+          "field": {
+           "module": "concourse",
+           "element": "subject"
+          },
+          "value": {
+           "kind": "currentPrincipal"
+          }
+         },
+         {
+          "field": {
+           "module": "concourse",
+           "element": "id"
+          },
+          "value": {
+           "kind": "parameter",
+           "parameter": "id"
+          }
+         },
+         {
+          "field": {
+           "module": "concourse",
+           "element": "site"
+          },
+          "value": {
+           "kind": "parameter",
+           "parameter": "site"
+          }
+         },
+         {
+          "field": {
+           "module": "concourse",
+           "element": "payload"
+          },
+          "value": {
+           "kind": "parameter",
+           "parameter": "payload"
+          }
+         },
+         {
+          "field": {
+           "module": "concourse",
+           "element": "resource"
+          },
+          "value": {
+           "kind": "parameter",
+           "parameter": "resource"
+          }
+         },
+         {
+          "field": {
+           "module": "concourse",
+           "element": "anchor"
+          },
+          "value": {
+           "kind": "parameter",
+           "parameter": "anchor"
+          }
+         },
+         {
+          "field": {
+           "module": "concourse",
+           "element": "revision"
+          },
+          "value": {
+           "kind": "parameter",
+           "parameter": "revision"
+          }
+         },
+         {
+          "field": {
+           "module": "concourse",
+           "element": "quote"
+          },
+          "value": {
+           "kind": "parameter",
+           "parameter": "quote"
+          }
+         },
+         {
+          "field": {
+           "module": "concourse",
+           "element": "body"
+          },
+          "value": {
+           "kind": "parameter",
+           "parameter": "body"
+          }
+         },
+         {
+          "field": {
+           "module": "concourse",
+           "element": "author"
+          },
+          "value": {
+           "kind": "parameter",
+           "parameter": "author"
+          }
+         },
+         {
+          "field": {
+           "module": "concourse",
+           "element": "parent_id"
+          },
+          "value": {
+           "kind": "parameter",
+           "parameter": "parent_id"
+          }
+         }
+        ],
+        "returning": [
+         {
+          "module": "concourse",
+          "element": "id"
+         },
+         {
+          "module": "concourse",
+          "element": "site"
+         },
+         {
+          "module": "concourse",
+          "element": "resource"
+         },
+         {
+          "module": "concourse",
+          "element": "anchor"
+         },
+         {
+          "module": "concourse",
+          "element": "revision"
+         },
+         {
+          "module": "concourse",
+          "element": "quote"
+         },
+         {
+          "module": "concourse",
+          "element": "body"
+         },
+         {
+          "module": "concourse",
+          "element": "author"
+         },
+         {
+          "module": "concourse",
+          "element": "created_at"
+         },
+         {
+          "module": "concourse",
+          "element": "parent_id"
+         }
+        ],
+        "maxRows": 1
+       }
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

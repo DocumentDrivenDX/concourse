@@ -85,3 +85,11 @@ the design approach. New/In review/Closed feedback, Open/Resolved discussions,
 and one installation per workspace are recommendations for review, not additional
 settled owner decisions. Discussion permissions and cross-installation
 aggregation must not acquire feedback permissions implicitly.
+
+## Batten host profile, first step — 2026-12-21
+
+The owner approved CB1: the comment API with Concourse's own domain model as a
+batten application on batten's local host, passing CONTRACT-001's native tests
+through host-neutral ports. The Cloudflare profile stays as it is. Databricks
+hosting with feedback and the workspace (CB2) and thread migration (CB3) are not
+authorized by this step.

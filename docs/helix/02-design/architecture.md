@@ -93,7 +93,9 @@ self-contained read-only plans; the reusable code stays owned by Concourse.
 Databricks Apps/Batten is an additional required hosting profile, with separate
 backend and volume publication plugins. Cloudflare tooling does not establish
 that profile's identity, storage or proxy guarantees and is not a portable
-backend contract. No Batten runtime support is claimed by this package.
+backend contract. [SD-009](solution-designs/SD-009-batten-host-profile.md)
+(proposed) runs the comment API on batten's local host only (CB1). No Databricks
+or production batten support is claimed by this package.
 
 ## Data Flow
 
@@ -186,5 +188,19 @@ Keep feedback, comments and review events canonical; thread membership, review
 heads and FTS are rebuildable projections. Explicit moderator addresses grant
 discussion management independently from feedback maintainer addresses. Indexing/export recovery requires its own qualification.
 Future Batten plugins implement host identity and repository ports without
-claiming that the Cloudflare SQL profile works on Databricks. No central cross-site
+claiming that the Cloudflare SQL profile works on Databricks.
+
+## Batten host profile (proposed, SD-009)
+
+`src/server/ports.ts` holds the host-neutral `CommentRepository`. The D1
+`CommentStore` and the batten adapter both implement it; `http.ts` depends only on
+the port.
+
+| Module | Owned surface | Allowed dependencies | Forbidden dependencies |
+|---|---|---|---|
+| src/server/batten | CONTRACT-001 comment port over batten's local operation API | server ports, shared | D1 store, management, jose, Cloudflare, Node/Bun runtime modules |
+| hosts/batten | Batten application: UMF model, `Execution`, local host composition | pinned batten packages, UMF tables | Concourse TypeScript sources, credentials |
+
+The batten local profile uses loopback development identities and is not a
+production authentication path. No central cross-site
 credentials, new identity groups or external search service are selected.
