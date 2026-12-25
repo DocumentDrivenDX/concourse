@@ -43,7 +43,12 @@ export function criteria(value: unknown, family: Family, summary = false): Crite
   const limit = v.limit === undefined ? 25 : integer(v.limit);
   if (limit > 100) throw new Problem(400, 'Invalid limit');
   return { q: search(v.q), filters: filters(v.filters, family), sort, limit,
-    ...(v.cursor === undefined ? {} : { cursor: text(v.cursor, 2048) }) };
+    ...(v.cursor === undefined ? {} : { cursor: cursor(v.cursor) }) };
+}
+function cursor(value: unknown): string {
+  const raw = text(value, 2048);
+  if (!/^[A-Za-z0-9_-]+$/.test(raw)) throw new Problem(400, 'Invalid cursor');
+  return raw;
 }
 export function reviewCommand(value: unknown, family: Family): ReviewCommand {
   const v = object(value); keys(v, ['status', 'expectedVersion', 'requestId', ...(family === 'discussions' ? ['expectedLatestContributionId'] : [])]);

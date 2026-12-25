@@ -116,6 +116,8 @@ test('both reply/resolve interleavings reject unseen activity or reopen once, pr
 test('strict query/command validation bounds terms, dates, fields, states and cursor shapes', () => {
   for (const body of [{ q: '!' }, { q: 'x '.repeat(9) }, { q: 'a'.repeat(201) }, { filters: { anchor: 'x' } }, { filters: { statuses: ['open'] } }, { filters: { createdFrom: '2026-02-30T00:00:00Z' } }, { filters: { createdFrom: '2026-11-02T00:00:00Z', createdTo: '2026-11-01T00:00:00Z' } }, { limit: 101 }, { sort: 'id; DROP' }, { role: 'admin' }]) expect(() => criteria(body, 'feedback')).toThrow();
   expect(criteria({ q: ' Ｃａｆｅ  login ' }, 'feedback').q).toBe('Cafe login');
+  for (const cursor of ['', 'abc+/=', 'a b', 'abc.def', 'é', 'a'.repeat(2049), 7]) expect(() => criteria({ cursor }, 'discussions')).toThrow();
+  expect(criteria({ cursor: 'eyJ1cHBlciI6MX0_-' }, 'feedback').cursor).toBe('eyJ1cHBlciI6MX0_-');
   expect(() => reviewCommand(makeCommand('resolved'), 'discussions')).toThrow();
   expect(() => reviewCommand(makeCommand('open'), 'feedback')).toThrow();
 });
