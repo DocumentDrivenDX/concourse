@@ -9,7 +9,16 @@ export class Reads {
     const r = await this.db.prepare(`SELECT COALESCE(max(id),0) n FROM ${family === 'feedback' ? 'feedback' : 'comments'} WHERE site=?`).bind(site).first<{ n: number }>();
     return r!.n;
   }
+  // CONTRACT-003: a missing or incomplete search projection is unavailable, never a false zero.
+  // Canonical rows are insert-only and each insert indexes its row in the same statement, so
+  // equal counts mean the projection is complete; a rebuild in progress or an emptied index is 503.
+  async searchable(family: Family): Promise<void> {
+    const [table, index] = family === 'feedback' ? ['feedback', 'feedback_search'] : ['comments', 'comment_search'];
+    const r = await this.db.prepare(`SELECT (SELECT count(*) FROM ${table}) canonical,(SELECT count(*) FROM ${index}) projected`).first<{ canonical: number; projected: number }>();
+    if (r!.canonical !== r!.projected) throw new Problem(503, 'Search index unavailable');
+  }
   async query(site: string, family: Family, criteria: Criteria) {
+    if (criteria.q) await this.searchable(family);
     const hash = await fingerprint(family, criteria), sort = order(family, criteria);
     const cursor = criteria.cursor ? decode(criteria.cursor, site, hash, sort.fields.length) : null;
     const upper = cursor?.upper ?? await this.upper(site, family), base = matched(site, family, criteria, upper);
@@ -24,6 +33,7 @@ export class Reads {
       nextCursor: more && last ? encode({ v: 1, site, fingerprint: hash, upper, last: sort.fields.map(f => (last as unknown as Record<string, string | number>)[f]!) }) : null };
   }
   async summary(site: string, family: Family, criteria: Criteria): Promise<Summary> {
+    if (criteria.q) await this.searchable(family);
     const base = matched(site, family, criteria, await this.upper(site, family));
     const status = family === 'feedback' ? ['new', 'in_review', 'closed'] : ['open', 'resolved'];
     const expressions = status.map(s => `COALESCE(sum(status='${s}'),0) '${s}'`);
