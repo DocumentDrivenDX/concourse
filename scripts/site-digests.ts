@@ -21,7 +21,8 @@ if (import.meta.main) {
       const current = sourceDigest(await Bun.file(source!).text());
       if (current === digest) continue;
       stale.push(`${page}: ${source} ${digest} -> ${current}`);
-      next = next.replace(marker, `<!-- helix:source ${source} sha256:${current} -->`);
+      // A replacer function: a string replacement would expand $` $' $& inside the path.
+      next = next.replace(marker, () => `<!-- helix:source ${source} sha256:${current} -->`);
     }
     if (!check && next !== html) await Bun.write(path, next);
   }
