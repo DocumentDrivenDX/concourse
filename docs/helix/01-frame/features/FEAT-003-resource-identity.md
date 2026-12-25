@@ -44,6 +44,11 @@ URL-only threads can lose context after navigation or revision changes.
 - **RES-02** — The system must preserve revision-specific context and visibly flag missing/changed anchors without silently transferring meaning.
 - **RES-03** — The system must keep similarly named resources in different sites distinct.
 
+**Acceptance scope (2026-12-25).** Accepted for what shipped in 0.2.0, per the
+owner's answer "Yes, accept what shipped": RES-01 and RES-03, and RES-02's
+revision context. Still open: RES-02's visible flag for a missing or changed
+anchor.
+
 ### Non-Functional Requirements
 
 Verify all allowed/denied cases in the selected acceptance corpus without

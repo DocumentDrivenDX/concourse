@@ -96,16 +96,38 @@ authorized by this step.
 
 ## Alignment answers — 2026-12-25
 
-The owner answered the questions in the 2026-12-24 alignment
-(`06-iterate/alignment-2026-12-24.md`):
+The owner answered five of the questions in the 2026-12-24 alignment
+(`06-iterate/alignment-2026-12-24.md`). Answers are quoted; how they were
+applied follows each one.
 
-- **Shipped scope:** accept what shipped in 0.2.0. FEAT-001 to FEAT-005,
-  FEAT-007 and FEAT-008 are accepted; FEAT-006 structured actions stays draft.
-- **Comment edit, hide and export:** hide next; edit and export later.
-- **Read-only members:** build the read-only tier now.
-- **HELIX microsite on Cloudflare:** roll out the infrastructure, database
-  migration and a live signed-in check after #12 merges. Each live operation
-  still needs the owner's sign-in and go-ahead at the time.
-- **Order:** the Cloudflare rollout comes before further batten work.
-- **Namespace spelling:** the root is Greek *rhiza*, so the namespace is
-  spelled Novirhiza.
+- Shipped features: "Yes, accept what shipped".
+  Applied as: FEAT-001, FEAT-005, FEAT-007 and FEAT-008 accepted; FEAT-002,
+  FEAT-003, FEAT-004 and the PRD accepted for the shipped scope, with each
+  unbuilt requirement listed as open; FEAT-006 stays draft.
+- Hide, edit and export: "Hide next, edit and export later".
+  Applied as: comment hiding is the next discussion scope; editing and
+  export/retention stay open for later.
+- Read-only members: "Build it now".
+  Applied as: the read-only tier of US-003-AC1 is queued for design, contract
+  and implementation.
+- Cloudflare microsite: "Yes, after PR 12 merges".
+  Applied as: the HELIX rollout is prepared offline. AGENTS.md still requires
+  separate authorization for each production apply, secret access and
+  migration, so no live operation runs without the owner's go-ahead.
+- Order: "Cloudflare rollout first".
+  Applied as: the Cloudflare rollout comes before further batten work.
+
+Not answered, and not decided: which structured action comes first and on which
+host (alignment question 5), and whether organization and precedent-site names
+may stay in governed documents (alignment question 7).
+
+## Namespace spelling — 2026-12-25
+
+The owner: "We need to pick one. It's a made up word, so check the spelling
+based on roots and use that. If inconclusive, use the spelling that's more
+embedded and minimizes change risk".
+
+Applied as: the coordinating agent checked the roots, Latin *novus* and Greek
+*rhiza*, and chose **Novirhiza**. Prose uses that spelling. Code identifiers that
+name batten packages or the stored UMF model id change only after batten
+publishes renamed releases.

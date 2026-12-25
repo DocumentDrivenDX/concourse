@@ -45,6 +45,12 @@ No shared Concourse discussion implementation exists in inspected source.
 - **DISC-03** — Authorized moderators must resolve/reopen threads and hide comments through usable controls; readers must observe the declared visibility policy.
 - **DISC-04** — The system must retain moderation attribution and enforce a defined export/deletion/retention process before production data admission.
 
+**Acceptance scope (2026-12-25).** Accepted for what shipped in 0.2.0, per the
+owner's answer "Yes, accept what shipped": threads, replies, DISC-02, and
+resolve/reopen from DISC-03. Still open, in the owner's order "Hide next, edit
+and export later": hiding (DISC-03) next; editing (DISC-01) and
+export/deletion/retention (DISC-04) later.
+
 ### Non-Functional Requirements
 
 Verify all allowed/denied cases in the selected acceptance corpus without

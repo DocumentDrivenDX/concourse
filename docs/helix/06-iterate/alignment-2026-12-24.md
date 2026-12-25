@@ -214,6 +214,9 @@ records them here, treat them as planning assumptions.
 
 ## Owner questions
 
+Questions 1, 2, 3, 4 and 6 were answered on 2026-12-25; the quoted answers are
+in `00-discover/owner-input.md`. Questions 5 and 7 remain open.
+
 1. **Accept the shipped scope?** FEAT-001..005, 007 and 008 and the PRD are
    draft or unmarked, but 0.2.0 shipped them.
    *Recommendation:* mark them accepted for the built slices and keep FEAT-006
