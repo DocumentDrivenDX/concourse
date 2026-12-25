@@ -2,35 +2,35 @@
   "survey_date": "2026-10-29",
   "sources": [
     {
-      "checkout": "Entropy Exchange repository checkout",
+      "checkout": "precedent site repository checkout",
       "head": "780c26a15a9f505c9a26b91728d86bc944d5f85e",
       "path": "docs/publishing.md",
       "sha256": "ef761b5f5e8edad3fbd594fa4135053a971ef1527579c98ca649c58a193343d9",
       "claim_scope": "inspected checkout bytes; not live service verification"
     },
     {
-      "checkout": "Entropy Exchange repository checkout",
+      "checkout": "precedent site repository checkout",
       "head": "780c26a15a9f505c9a26b91728d86bc944d5f85e",
       "path": ".github/workflows/publish.yml",
       "sha256": "608bd585e9822c004c6ad49e15ea66052e1e101f0810d47de83477baf4a6de91",
       "claim_scope": "inspected checkout bytes; not live service verification"
     },
     {
-      "checkout": "Entropy Exchange repository checkout",
+      "checkout": "precedent site repository checkout",
       "head": "780c26a15a9f505c9a26b91728d86bc944d5f85e",
       "path": "script/assert-cloudflare-access",
       "sha256": "1a16468432711b02833556cddb8e793ce75183b0793d169171e7d3504d7d1f6c",
       "claim_scope": "inspected checkout bytes; not live service verification"
     },
     {
-      "checkout": "Entropy Exchange repository checkout",
+      "checkout": "precedent site repository checkout",
       "head": "780c26a15a9f505c9a26b91728d86bc944d5f85e",
       "path": "_quarto-public.yml",
       "sha256": "d29fc0d2f71c6c74b37c50c90bee3dd9010d3b3f96933282aaee0d27f31bb94d",
       "claim_scope": "inspected checkout bytes; not live service verification"
     },
     {
-      "checkout": "Entropy Exchange repository checkout",
+      "checkout": "precedent site repository checkout",
       "head": "780c26a15a9f505c9a26b91728d86bc944d5f85e",
       "path": "_quarto-internal.yml",
       "sha256": "1d82feefe107a4846082d88160722431d6117273329cfe0949aa13864350514b",
