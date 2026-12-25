@@ -157,3 +157,34 @@ test('bounded thread/history pages keep ancestry and never include future review
     const response = await f.call('admin/discussions/1/history?beforeVersion=8&extra=1', {}, moderator); expect(response.status).toBe(400);
   } finally { f.db.close(); }
 });
+test('CONTRACT-003 index unavailable: a missing search index yields 503 on query and summary reads, never a zero-count 200', async () => {
+  for (const [family, table] of [['feedback', 'feedback_search'], ['discussions', 'comment_search']] as const) {
+    const f = await fixture();
+    try {
+      if (family === 'feedback') await f.call('feedback', post({ ...input({ body: 'Indexed question' }), kind: 'question' })); else await f.post(input({ body: 'Indexed root' }));
+      const who = family === 'feedback' ? owner : moderator, search = { q: 'indexed' };
+      expect((await f.call(`admin/${family}/query`, post(search), who)).status).toBe(200);
+      f.db.exec(`DROP TABLE ${table}`);
+      for (const [action, body] of [['query', search], ['summary', search]] as const) {
+        const response = await f.call(`admin/${family}/${action}`, post(body), who);
+        expect([family, action, response.status]).toEqual([family, action, 503]);
+        const text = await response.text(); expect(text).not.toContain(table); expect(text).not.toMatch(/no such table|sqlite/i);
+      }
+    } finally { f.db.close(); }
+  }
+});
+test('CONTRACT-003 invalid read parameters: unknown query parameters, repeated cursors and bad identifiers return 400', async () => {
+  const f = await fixture();
+  try {
+    await f.call('feedback', post({ ...input(), kind: 'question' })); await f.post(input()); await f.post(input({ parentId: 1, body: 'A reply' }));
+    const get = (path: string, who = moderator) => f.call('admin/' + path, {}, who);
+    for (const path of ['feedback/1?x=1', 'feedback/1/history?x=1', 'feedback/1/history?beforeVersion=1&x=1', 'feedback/1/history?beforeVersion=1&beforeVersion=2', 'feedback/1/history?beforeId=1', 'feedback/1/history?beforeVersion=0', 'feedback/1/history?beforeVersion=abc', 'feedback/1/history?beforeVersion=', 'feedback/1/history?beforeVersion=-1', 'feedback/1/history?beforeVersion=1.5', 'feedback/0', 'feedback/abc', 'feedback/01', 'feedback/1.5', 'feedback/-1', 'feedback/0/history', 'feedback/abc/history']) {
+      expect([path, (await get(path, owner)).status]).toEqual([path, 400]);
+    }
+    for (const path of ['discussions/1?x=1', 'discussions/1/history?x=1', 'discussions/1/replies?x=1', 'discussions/1/replies?beforeId=0', 'discussions/1/replies?beforeId=1&beforeId=2', 'discussions/1/replies?beforeId=1&x=1', 'discussions/1/replies?beforeId=abc', 'discussions/1/replies?beforeId=', 'discussions/1/replies?beforeId=-3', 'discussions/1/replies?beforeId=1e2', 'discussions/1/replies?beforeVersion=1', 'discussions/0', 'discussions/abc', 'discussions/1.5', 'discussions/0/replies', 'discussions/abc/replies', 'discussions/0/history']) {
+      expect([path, (await get(path)).status]).toEqual([path, 400]);
+    }
+    for (const path of ['discussions/1', 'discussions/1/history', 'discussions/1/replies', 'discussions/1/replies?beforeId=3']) expect([path, (await get(path)).status]).toEqual([path, 200]);
+    expect((await get('feedback/1', owner)).status).toBe(200);
+  } finally { f.db.close(); }
+});
