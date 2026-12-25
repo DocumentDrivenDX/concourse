@@ -2,7 +2,7 @@
 
 ## Settled direction
 
-- Name: **Novirhyza Concourse**; repository: `DocumentDrivenDX/concourse`, public.
+- Name: **Novirhiza Concourse**; repository: `DocumentDrivenDX/concourse`, public.
 - Address recurring concerns across UMF microsites and similar publications:
   easy static-content access walls using Microsoft, Google or GitHub login;
   comments first, with potential structured interaction using UMF actions.
@@ -73,7 +73,7 @@ access remains later work. Public documentation with protected collaboration
 is the selected implementation approach. Private feedback and a maintainer
 inbox implement the proposed feedback workflow; no automatic external issue
 creation or notification is authorized. The existing untracked `microsite/`
-Novirhyza landing-page draft is unrelated and must remain untouched.
+Novirhiza landing-page draft is unrelated and must remain untouched.
 
 ## Maintainer workspace — 2026-11-23
 

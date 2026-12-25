@@ -16,7 +16,7 @@ kind: product
 
 ## Summary
 
-Concourse gives Novirhyza publication owners reusable protected access and
+Concourse gives Novirhiza publication owners reusable protected access and
 contextual discussion across static sites. Readers authenticate through enabled
 Microsoft, Google or GitHub providers; site permissions govern what they can read
 and change. Comments attach inline to identifiable sections of stable resources and
@@ -63,7 +63,7 @@ storage/graph engines; production infrastructure changes without an explicit dep
 
 ### Primary Persona: Publication Owner
 
-Maintains a UMF or related Novirhyza site. Wants to choose its audience and add
+Maintains a UMF or related Novirhiza site. Wants to choose its audience and add
 participation without maintaining separate authentication/discussion code.
 
 ### Secondary Persona: Reader or Reviewer
