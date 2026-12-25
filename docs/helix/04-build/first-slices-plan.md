@@ -5,7 +5,7 @@ section comments on HELIX microsites second. Architecture and CONTRACT-001 gover
 
 1. Implement Concourse's generic protection module and challenge verifier.
    Adopt via a generic site map in existing infrastructure; keep current Pages,
-   DNS and Access IDs with moved blocks. Replace Entropy's repair implementation
+   DNS and Access IDs with moved blocks. Replace the precedent site's repair implementation
    with shared tooling/config; preserve existing public/internal rendering.
 2. Implement verified Access identity, bounded native comment API, append-only
    D1 store and same-key outcome recovery. Test against native SQLite and local
@@ -21,7 +21,7 @@ section comments on HELIX microsites second. Architecture and CONTRACT-001 gover
 
 ## Completion conditions and scope limits
 
-Shared runtime/module sources contain no Entropy Exchange names. Existing site
+Shared runtime/module sources contain no precedent site names. Existing site
 names occur only in consumer data and explicit state-move history. A logged-in
 reviewer can post/reload/reply beside a section through the running service;
 anonymous/foreign-origin/cross-site/invalid-token access is denied. Native retry
@@ -60,16 +60,18 @@ prepare the consumable module and example.
 
 ## Observed first-slice results
 
-See evidence/first-slices.json for source hashes, scoped passing results and open
-cloud gates. The actual Worker bundle passes local D1 execution; real HELIX
-rendering passes desktop/mobile posting and reload. Existing playbooks production
+The evidence record with source hashes, scoped passing results and open cloud
+gates was removed in e1ac455 (#8); read it with
+`git show c885dc7:docs/helix/04-build/evidence/first-slices.json`. The actual
+Worker bundle passes local D1 execution; real HELIX rendering passes
+desktop/mobile posting and reload. Existing playbooks production
 and custom-host admission challenges pass six generic probes. No cloud plan,
 apply, remote migration or authenticated production journey was performed.
 
 ## Microsite and feedback implementation — 2026-11-23
 
 Owner authorized building the public Concourse microsite with live comments and
-feedback, initially Synaptiq Google. CONTRACT-002 governs the new private workflow.
+feedback, initially the organization's Google login. CONTRACT-002 governs the new private workflow.
 
 1. Add separate feedback storage/validation and authenticated submission plus
    explicit-maintainer inbox. Test replay/conflict, authorization, cross-site
@@ -80,7 +82,7 @@ feedback, initially Synaptiq Google. CONTRACT-002 governs the new private workfl
    Test real Chromium keyboard, anonymous, retry/reload and inbox journeys.
 3. Publish authored documentation sources in `site/` with deterministic revisions
    and the actual shared assets. Test actual rendered pages, comments and feedback
-   on desktop/mobile. Leave the unrelated untracked Novirhyza draft untouched.
+   on desktop/mobile. Leave the unrelated untracked landing-page draft untouched.
 4. Add a pinned build/artifact workflow and explicit release inventory. Prepare
    consuming infrastructure using the existing small module, public static pages
    and protected API. Do not merge infrastructure PRs or claim live acceptance
@@ -96,7 +98,7 @@ external issue/message integration is included.
 
 Implemented native private feedback, explicit-maintainer inbox, opt-in reusable
 widget, a three-page static Concourse site, output hashes and a read-only CI site
-artifact. The unrelated Novirhyza draft remains untouched. Native API tests cover
+artifact. The unrelated landing-page draft remains untouched. Native API tests cover
 feedback privacy/isolation/bounds/replay; local production Worker/D1 execution
 and actual Chromium comment/widget journeys passed, including lost-response
 recovery and keyboard/mobile use. Source metadata and internal links are gated
@@ -108,7 +110,7 @@ recorded body-bound review metadata. This was performed by hand without adding
 a documentor installation or changing the flow marker. Scope lacks a governed
 architecture visualization model; the site uses no generated architecture views.
 
-Infrastructure PR #378 in Synaptiq has a state-backed Cloudflare plan of five
+Infrastructure PR #378 in the shared infrastructure repository has a state-backed Cloudflare plan of five
 additions, zero changes, zero deletions. New host deployment, database migration,
 maintainer assignment and actual Google/comment/feedback verification remain
 pending the human-reviewed apply and explicit operational authorization.
