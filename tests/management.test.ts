@@ -7,6 +7,10 @@ const owner = await token({ sub: 'owner', email: 'owner@example.org', name: 'Own
 const moderator = await token({ sub: 'moderator', email: 'moderator@example.org', name: 'Moderator' });
 const reviewer = { subject: 'owner', email: 'owner@example.org', displayName: 'Owner' };
 const makeCommand = (status: string, expectedVersion = 0, latest?: number) => ({ status, expectedVersion, requestId: crypto.randomUUID(), ...(latest ? { expectedLatestContributionId: latest } : {}) });
+function expectError(response: Response): void {
+  expect(response.headers.get('cache-control')).toBe('no-store'); expect(response.headers.get('x-content-type-options')).toBe('nosniff');
+  expect([...response.headers.keys()].filter(k => k.startsWith('access-control-'))).toEqual([]);
+}
 function post(value: unknown, origin = site.origin): RequestInit { return { method: 'POST', headers: { origin, 'content-type': 'application/json' }, body: JSON.stringify(value) }; }
 test('management role matrix protects assets and every feedback/discussion surface, without granting site membership', async () => {
   const f = await fixture();
@@ -157,5 +161,52 @@ test('bounded thread/history pages keep ancestry and never include future review
     const history = await r.history(site.id, 'discussions', 1, detail.nextHistory!); expect(history.history).toHaveLength(7); expect(history.nextHistory).toBeNull();
     expect(detail.history[0]!.version).toBe(detail.version);
     const response = await f.call('admin/discussions/1/history?beforeVersion=8&extra=1', {}, moderator); expect(response.status).toBe(400);
+  } finally { f.db.close(); }
+});
+test('CONTRACT-003 index unavailable: a dropped search index yields 503 with a generic error body on query and summary reads', async () => {
+  for (const [family, table] of [['feedback', 'feedback_search'], ['discussions', 'comment_search']] as const) {
+    const f = await fixture();
+    try {
+      if (family === 'feedback') await f.call('feedback', post({ ...input({ body: 'Indexed question' }), kind: 'question' })); else await f.post(input({ body: 'Indexed root' }));
+      const who = family === 'feedback' ? owner : moderator, search = { q: 'indexed' };
+      expect((await f.call(`admin/${family}/query`, post(search), who)).status).toBe(200);
+      f.db.exec(`DROP TABLE ${table}`);
+      for (const [action, body] of [['query', search], ['summary', search]] as const) {
+        const response = await f.call(`admin/${family}/${action}`, post(body), who);
+        expect([family, action, response.status]).toEqual([family, action, 503]);
+        expectError(response);
+        const text = await response.text(); expect(text).not.toContain(table); expect(text).not.toMatch(/no such table|sqlite/i);
+        expect(typeof JSON.parse(text).error).toBe('string');
+      }
+    } finally { f.db.close(); }
+  }
+});
+test('CONTRACT-003 invalid read parameters: unknown query parameters, repeated cursors and bad identifiers return 400', async () => {
+  const f = await fixture();
+  try {
+    await f.call('feedback', post({ ...input(), kind: 'question' })); await f.post(input()); await f.post(input({ parentId: 1, body: 'A reply' }));
+    const get = (path: string, who = moderator) => f.call('admin/' + path, {}, who);
+    for (const path of ['feedback/1?x=1', 'feedback/1/history?x=1', 'feedback/1/history?beforeVersion=1&x=1', 'feedback/1/history?beforeVersion=1&beforeVersion=2', 'feedback/1/history?beforeId=1', 'feedback/1/history?beforeVersion=0', 'feedback/1/history?beforeVersion=abc', 'feedback/1/history?beforeVersion=', 'feedback/1/history?beforeVersion=-1', 'feedback/1/history?beforeVersion=1.5', 'feedback/0', 'feedback/abc', 'feedback/01', 'feedback/1.5', 'feedback/-1', 'feedback/0/history', 'feedback/abc/history']) {
+      expect([path, (await get(path, owner)).status]).toEqual([path, 400]);
+    }
+    for (const path of ['discussions/1?x=1', 'discussions/1/history?x=1', 'discussions/1/replies?x=1', 'discussions/1/replies?beforeId=0', 'discussions/1/replies?beforeId=1&beforeId=2', 'discussions/1/replies?beforeId=1&x=1', 'discussions/1/replies?beforeId=abc', 'discussions/1/replies?beforeId=', 'discussions/1/replies?beforeId=-3', 'discussions/1/replies?beforeId=1e2', 'discussions/1/replies?beforeVersion=1', 'discussions/0', 'discussions/abc', 'discussions/1.5', 'discussions/0/replies', 'discussions/abc/replies', 'discussions/0/history']) {
+      expect([path, (await get(path)).status]).toEqual([path, 400]);
+    }
+    for (const path of ['discussions/1/history?beforeVersion=0', 'discussions/1/history?beforeVersion=abc', 'discussions/1/history?beforeVersion=1&beforeVersion=2', 'feedback/9007199254740993', 'discussions/9007199254740993']) {
+      expect([path, (await get(path, owner)).status]).toEqual([path, 400]);
+    }
+    const bad = await get('feedback/abc', owner); expectError(bad); expect(typeof (await bad.json()).error).toBe('string');
+    for (const path of ['discussions/1', 'discussions/1/history', 'discussions/1/replies', 'discussions/1/replies?beforeId=3']) expect([path, (await get(path)).status]).toEqual([path, 200]);
+    expect((await get('feedback/1', owner)).status).toBe(200);
+  } finally { f.db.close(); }
+});
+test('CONTRACT-003 authorization precedes validation: invalid feedback reads are refused 403 without the capability and 401 without a token', async () => {
+  const f = await fixture();
+  try {
+    for (const path of ['admin/feedback/abc', 'admin/feedback/1?x=1', 'admin/feedback/1/history?beforeVersion=0', 'admin/feedback/0/history']) {
+      expect([path, (await f.call(path, {}, moderator)).status]).toEqual([path, 403]);
+      expect([path, (await f.call(path, {}, null)).status]).toEqual([path, 401]);
+    }
+    for (const path of ['admin/discussions/abc', 'admin/discussions/1/replies?beforeId=0']) expect([path, (await f.call(path, {}, null)).status]).toEqual([path, 401]);
   } finally { f.db.close(); }
 });
