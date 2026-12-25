@@ -7,6 +7,8 @@ import { decodeJwt } from 'jose';
 const list = 'comments?resource=reference%2Fkeys.md&anchor=equality';
 // Stored rows are counted through the fixture so the same checks run on the native and batten profiles.
 const stored = (f: Awaited<ReturnType<typeof fixture>>, resource = 'reference/keys.md', anchor = 'equality') => f.count(resource, anchor);
+// All rows, native only: proves rejected posts stored nothing, including contexts the batten host cannot list.
+const total = (f: Awaited<ReturnType<typeof fixture>>) => (f.db.query('SELECT count(*) AS n FROM comments').get() as { n: number }).n;
 
 test('CONTRACT-001 limits: resource and anchor over 512, revision over 128 and quote over 500 return 400', async () => {
   const f = await fixture();
@@ -17,6 +19,7 @@ test('CONTRACT-001 limits: resource and anchor over 512, revision over 128 and q
   expect((await f.post(input({ anchor: 'a'.repeat(512), revision: 'v'.repeat(128), quote: 'q'.repeat(500) }))).status).toBe(201);
   expect(await stored(f, 'r'.repeat(512))).toBe(1);
   expect(await stored(f, 'reference/keys.md', 'a'.repeat(512))).toBe(1);
+  if (profile === 'native') expect(total(f)).toBe(2);
   f.db.close();
 });
 test('CONTRACT-001 limits: bounds count Unicode code points, not UTF-16 units', async () => {
@@ -26,6 +29,7 @@ test('CONTRACT-001 limits: bounds count Unicode code points, not UTF-16 units', 
   expect((await f.call(`comments?resource=${encodeURIComponent(astral(512))}&anchor=a`)).status).toBe(200);
   expect((await f.call(`comments?resource=${encodeURIComponent(astral(513))}&anchor=a`)).status).toBe(400);
   expect(await stored(f, astral(512))).toBe(1);
+  if (profile === 'native') expect(total(f)).toBe(1);
   f.db.close();
 });
 test('CONTRACT-001 limits: GET query values up to 512 code points pass and over 512 return 400', async () => {
