@@ -46,9 +46,9 @@ export function criteria(value: unknown, family: Family, summary = false): Crite
     ...(v.cursor === undefined ? {} : { cursor: cursor(v.cursor) }) };
 }
 function cursor(value: unknown): string {
-  const raw = text(value, 2048);
-  if (!/^[A-Za-z0-9_-]+$/.test(raw)) throw new Problem(400, 'Invalid cursor');
-  return raw;
+  // Match the schema pattern on the raw value: text() would trim surrounding whitespace first.
+  if (typeof value !== 'string' || value.length > 2048 || !/^[A-Za-z0-9_-]+$/.test(value)) throw new Problem(400, 'Invalid cursor');
+  return value;
 }
 export function reviewCommand(value: unknown, family: Family): ReviewCommand {
   const v = object(value); keys(v, ['status', 'expectedVersion', 'requestId', ...(family === 'discussions' ? ['expectedLatestContributionId'] : [])]);
