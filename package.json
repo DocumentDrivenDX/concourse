@@ -21,7 +21,8 @@
     "test:site": "bun scripts/site-browser.ts",
     "test:management-browser": "bun scripts/management-browser.ts",
     "screenshots:site": "bun scripts/site-screenshots.ts",
-    "test:batten": "bun scripts/batten-test.ts"
+    "test:batten": "bun scripts/batten-test.ts",
+    "site:digests": "bun scripts/site-digests.ts"
   },
   "dependencies": {
     "jose": "6.2.14"
