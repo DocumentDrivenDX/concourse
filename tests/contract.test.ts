@@ -1,6 +1,8 @@
 import { test, expect } from 'bun:test';
-import { fixture, input, site } from './helpers.ts';
+import { fixture, input, site, token } from './helpers.ts';
 import { sites } from '../src/server/config.ts';
+import { handle } from '../src/server/http.ts';
+import { decodeJwt } from 'jose';
 
 const list = 'comments?resource=reference%2Fkeys.md&anchor=equality';
 const count = (f: Awaited<ReturnType<typeof fixture>>) => (f.db.query('SELECT count(*) AS n FROM comments').get() as { n: number }).n;
@@ -11,15 +13,26 @@ test('CONTRACT-001 limits: resource and anchor over 512, revision over 128 and q
   for (const over of [{ resource: 'r'.repeat(513) }, { anchor: 'a'.repeat(513) }, { revision: 'v'.repeat(129) }, { quote: 'q'.repeat(501) }]) {
     expect((await f.post(input(over))).status).toBe(400);
   }
-  expect((await f.post(input({ revision: 'v'.repeat(128), quote: 'q'.repeat(500) }))).status).toBe(201);
+  expect((await f.post(input({ anchor: 'a'.repeat(512), revision: 'v'.repeat(128), quote: 'q'.repeat(500) }))).status).toBe(201);
   expect(count(f)).toBe(2);
   f.db.close();
 });
-test('CONTRACT-001 limits: GET query values over 512 code points return 400', async () => {
+test('CONTRACT-001 limits: bounds count Unicode code points, not UTF-16 units', async () => {
+  const f = await fixture(), astral = (n: number) => '\u{1F600}'.repeat(n);
+  expect((await f.post(input({ resource: astral(512) }))).status).toBe(201);
+  expect((await f.post(input({ resource: astral(513) }))).status).toBe(400);
+  expect((await f.call(`comments?resource=${encodeURIComponent(astral(512))}&anchor=a`)).status).toBe(200);
+  expect((await f.call(`comments?resource=${encodeURIComponent(astral(513))}&anchor=a`)).status).toBe(400);
+  expect(count(f)).toBe(1);
+  f.db.close();
+});
+test('CONTRACT-001 limits: GET query values up to 512 code points pass and over 512 return 400', async () => {
   const f = await fixture();
   expect((await f.call(`comments?resource=${'r'.repeat(513)}&anchor=a`)).status).toBe(400);
   expect((await f.call(`comments?resource=r&anchor=${'a'.repeat(513)}`)).status).toBe(400);
   expect((await f.call('comments?anchor=a')).status).toBe(400);
+  expect((await f.call(`comments?resource=${'r'.repeat(512)}&anchor=a`)).status).toBe(200);
+  expect((await f.call(`comments?resource=r&anchor=${'a'.repeat(512)}`)).status).toBe(200);
   f.db.close();
 });
 test('CONTRACT-001 requestId: anything but a UUID v4 returns 400', async () => {
@@ -86,7 +99,7 @@ test('CONTRACT-001 errors: a store failure returns 503 with a generic body that 
     const text = await r.text();
     expect(Object.keys(JSON.parse(text))).toEqual(['error']);
     expect(text).not.toContain(secret);
-    expect(text).not.toContain('mira@example.org');
+    expect(text).not.toContain(String(decodeJwt(await token()).email));
     expect(text).not.toContain('stack');
     expect(r.headers.get('x-content-type-options')).toBe('nosniff');
   }
@@ -98,4 +111,14 @@ test('CONTRACT-001 config: HTTP origin, HTTP issuer, non-Access issuer and issue
     { issuer: 'https://team.cloudflareaccess.com/cdn-cgi/access' }, { origin: 'https://guide.example/path' }]) {
     expect(() => sites(JSON.stringify([{ ...site, ...bad }]))).toThrow();
   }
+});
+test('CONTRACT-001 errors: an unavailable verifier returns 503 with a generic body', async () => {
+  const f = await fixture();
+  const deps = { sites: [site], store: f.store, authenticate: async () => { throw new Error('JWKS fetch failed: secret-endpoint'); } } as unknown as Parameters<typeof handle>[1];
+  const r = await handle(new Request(site.origin + '/__concourse/session'), deps);
+  expect(r.status).toBe(503);
+  const text = await r.text();
+  expect(Object.keys(JSON.parse(text))).toEqual(['error']);
+  expect(text).not.toContain('secret-endpoint');
+  f.db.close();
 });
