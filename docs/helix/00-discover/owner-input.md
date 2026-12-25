@@ -93,3 +93,19 @@ batten application on batten's local host, passing CONTRACT-001's native tests
 through host-neutral ports. The Cloudflare profile stays as it is. Databricks
 hosting with feedback and the workspace (CB2) and thread migration (CB3) are not
 authorized by this step.
+
+## Alignment answers — 2026-12-25
+
+The owner answered the questions in the 2026-12-24 alignment
+(`06-iterate/alignment-2026-12-24.md`):
+
+- **Shipped scope:** accept what shipped in 0.2.0. FEAT-001 to FEAT-005,
+  FEAT-007 and FEAT-008 are accepted; FEAT-006 structured actions stays draft.
+- **Comment edit, hide and export:** hide next; edit and export later.
+- **Read-only members:** build the read-only tier now.
+- **HELIX microsite on Cloudflare:** roll out the infrastructure, database
+  migration and a live signed-in check after #12 merges. Each live operation
+  still needs the owner's sign-in and go-ahead at the time.
+- **Order:** the Cloudflare rollout comes before further batten work.
+- **Namespace spelling:** the root is Greek *rhiza*, so the namespace is
+  spelled Novirhiza.
