@@ -60,8 +60,9 @@ prepare the consumable module and example.
 
 ## Observed first-slice results
 
-See evidence/first-slices.json for source hashes, scoped passing results and open
-cloud gates. The actual Worker bundle passes local D1 execution; real HELIX
+The evidence record with source hashes, scoped passing results and open cloud
+gates was removed from the tree in #8 and remains in git history at
+`docs/helix/04-build/evidence/first-slices.json` before that commit. The actual Worker bundle passes local D1 execution; real HELIX
 rendering passes desktop/mobile posting and reload. Existing playbooks production
 and custom-host admission challenges pass six generic probes. No cloud plan,
 apply, remote migration or authenticated production journey was performed.
