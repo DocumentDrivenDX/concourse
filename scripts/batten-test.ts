@@ -48,7 +48,7 @@ try {
   }
   reader.releaseLock();
   const config = JSON.stringify({ origin: `http://127.0.0.1:${port}`, app: 'concourse', actors });
-  await run(['bun', 'test', '--timeout', '60000', 'tests/server.test.ts', 'tests/batten.test.ts'], { CONCOURSE_HOST: 'batten', CONCOURSE_BATTEN: config });
+  await run(['bun', 'test', '--timeout', '60000', 'tests/server.test.ts', 'tests/contract.test.ts', 'tests/batten.test.ts'], { CONCOURSE_HOST: 'batten', CONCOURSE_BATTEN: config });
 } finally {
   server?.kill('SIGTERM');
   await server?.exited;
