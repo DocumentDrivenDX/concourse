@@ -105,6 +105,12 @@ Databricks Apps identity that batten resolves itself.
   projections. Both fields are optional in the shared types.
 - `createdAt` comes from the database clock instead of the Worker clock. It has the
   same ISO 8601 millisecond shape.
+- **Page cursor.** On the batten profile, `before` must name an existing comment
+  on the same site, resource and anchor; any other value is 400 `Invalid cursor`
+  (`comments.py`, list handler). The D1 profile accepts any safe positive integer
+  and returns the rows below it. Cursors taken from a previous `next` behave the
+  same on both profiles. CONTRACT-001 calls `before` a numeric row cursor and
+  does not say which of the two is required.
 
 ## Verification
 
