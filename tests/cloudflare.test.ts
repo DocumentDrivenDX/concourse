@@ -1,4 +1,5 @@
 import { test, expect } from 'bun:test';
+import { requireBuilt } from './built.ts';
 import { mkdtemp, rm, symlink, realpath } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -31,6 +32,7 @@ test('profile refuses broad/foreign/duplicate routes, alternate origins and exec
 const awaitedExample = await Bun.file('deploy/cloudflare/profile.example.json').json();
 
 test('release approval binds actual bytes, config, SQL and toolchain; rejects tampering before command creation', async () => {
+  await requireBuilt('dist/worker.js');
   const root = await mkdtemp(join(tmpdir(), 'concourse-release-'));
   try {
     const path = join(root, 'profile.json'), release = join(root, 'release');
@@ -70,6 +72,7 @@ test('one profile safely routes two sites without granting a wildcard route', ()
 });
 
 test('pinned Wrangler accepts the prepared Worker and bindings in a real offline dry-run', async () => {
+  await requireBuilt('dist/worker.js');
   const root = await mkdtemp(join(tmpdir(), 'concourse-wrangler-'));
   try {
     const path = join(root, 'profile.json'), release = join(root, 'release');

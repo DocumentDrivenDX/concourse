@@ -3,6 +3,7 @@ import { fixture, token, input, site, database } from './helpers.ts';
 import { D1Management } from '../src/server/management/d1/repository.ts';
 import { criteria, reviewCommand } from '../src/server/management/validation.ts';
 import { sites } from '../src/server/config.ts';
+import { requireBuilt } from './built.ts';
 const owner = await token({ sub: 'owner', email: 'owner@example.org', name: 'Owner' });
 const moderator = await token({ sub: 'moderator', email: 'moderator@example.org', name: 'Moderator' });
 const reviewer = { subject: 'owner', email: 'owner@example.org', displayName: 'Owner' };
@@ -13,6 +14,7 @@ function expectError(response: Response): void {
 }
 function post(value: unknown, origin = site.origin): RequestInit { return { method: 'POST', headers: { origin, 'content-type': 'application/json' }, body: JSON.stringify(value) }; }
 test('management role matrix protects assets and every feedback/discussion surface, without granting site membership', async () => {
+  await requireBuilt('dist/admin-assets.json');
   const f = await fixture();
   try {
     const session = await (await f.call('session', {}, moderator)).json(); expect(session.canManageFeedback).toBe(false); expect(session.canManageDiscussions).toBe(true);
