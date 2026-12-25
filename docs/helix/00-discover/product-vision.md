@@ -17,12 +17,12 @@ ddx:
 
 ## Mission Statement
 
-Give Novirhyza publication owners a shared way to admit readers and let them
+Give Novirhiza publication owners a shared way to admit readers and let them
 participate around published material, beginning with comments.
 
 ## Positioning
 
-For maintainers of UMF microsites and similar Novirhyza publications who need
+For maintainers of UMF microsites and similar Novirhiza publications who need
 controlled readership and attributable discussion, Concourse is a shared
 publication collaboration service. Compared with per-site Cloudflare Access
 configuration and a separate GitHub discussion widget, Concourse brings resource
@@ -49,7 +49,7 @@ resolves the thread while the original publication remains independently intact.
 
 | Attribute | Description |
 |---|---|
-| Who | Maintainers and reviewers of UMF and related Novirhyza publications; broader demand is unvalidated. |
+| Who | Maintainers and reviewers of UMF and related Novirhiza publications; broader demand is unvalidated. |
 | Pain | Access configuration and participation would otherwise be rebuilt independently per site. |
 | Current Solution | Entropy Exchange's Cloudflare Access pattern; external discussion systems are alternatives surveyed in prior art. |
 | Why They Switch | Reuse membership and discussion across publications while retaining context and policy boundaries. |
