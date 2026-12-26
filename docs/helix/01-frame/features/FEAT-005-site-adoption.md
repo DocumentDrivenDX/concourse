@@ -3,7 +3,7 @@ ddx:
   id: FEAT-005
   type: feature-specification
   activity: frame
-  status: draft
+  status: accepted
   authoring:
     home: repo
   links:

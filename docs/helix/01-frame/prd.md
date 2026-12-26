@@ -3,7 +3,7 @@ ddx:
   id: concourse.prd
   type: prd
   activity: frame
-  status: draft
+  status: accepted
   authoring:
     home: repo
   links:
@@ -16,7 +16,7 @@ kind: product
 
 ## Summary
 
-Concourse gives Novirhyza publication owners reusable protected access and
+Concourse gives Novirhiza publication owners reusable protected access and
 contextual discussion across static sites. Readers authenticate through enabled
 Microsoft, Google or GitHub providers; site permissions govern what they can read
 and change. Comments attach inline to identifiable sections of stable resources and
@@ -63,7 +63,7 @@ storage/graph engines; production infrastructure changes without an explicit dep
 
 ### Primary Persona: Publication Owner
 
-Maintains a UMF or related Novirhyza site. Wants to choose its audience and add
+Maintains a UMF or related Novirhiza site. Wants to choose its audience and add
 participation without maintaining separate authentication/discussion code.
 
 ### Secondary Persona: Reader or Reviewer
@@ -95,6 +95,13 @@ comments path. It is not a prerequisite for demonstrating the first comment.
 
 Notifications, reactions, text-range annotations and real-time presence are
 candidates only; no P2 functional requirement is selected.
+
+**Acceptance scope (2026-12-25).** Accepted for what shipped in 0.2.0, per the
+owner's answer "Yes, accept what shipped". Still open: FR-2's Microsoft and
+GitHub providers, logout and revocation; FR-3's read-only tier ("Build it
+now"); FR-4's flag for a missing or changed anchor; FR-6 hiding ("Hide next");
+FR-5 editing and production retention and export ("later"); and FR-8 structured
+actions, which stay draft with FEAT-006.
 
 ## Functional Requirements
 

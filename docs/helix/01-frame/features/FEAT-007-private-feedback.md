@@ -3,6 +3,7 @@ ddx:
   id: FEAT-007
   type: feature-specification
   activity: frame
+  status: accepted
   authoring:
     home: repo
   links:

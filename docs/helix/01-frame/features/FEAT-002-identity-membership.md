@@ -3,7 +3,7 @@ ddx:
   id: FEAT-002
   type: feature-specification
   activity: frame
-  status: draft
+  status: accepted
   authoring:
     home: repo
   links:
@@ -44,6 +44,12 @@ Playbooks configures Google Workspace; three-provider behavior and Concourse mem
 - **ID-02** — The system must keep distinct provider subjects separate unless an explicit verified linking process joins them; email alone must not merge accounts.
 - **ID-03** — The system must enforce site read/comment/moderation permissions on every server operation and reject client-supplied privilege claims.
 - **ID-04** — The system must enforce documented expiry, logout and revocation semantics; permission decisions must satisfy the selected revocation bound.
+
+**Acceptance scope (2026-12-25).** Accepted for what shipped in 0.2.0, per the
+owner's answer "Yes, accept what shipped": ID-02 and ID-03 with Google sign-in
+through Access. Still open: ID-01 (Microsoft and GitHub profiles), ID-04 (logout
+and revocation), and the read-only tier of US-003-AC1, which the owner answered
+"Build it now".
 
 ### Non-Functional Requirements
 

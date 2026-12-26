@@ -2,7 +2,7 @@
 
 ## Settled direction
 
-- Name: **Novirhyza Concourse**; repository: `DocumentDrivenDX/concourse`, public.
+- Name: **Novirhiza Concourse**; repository: `DocumentDrivenDX/concourse`, public.
 - Address recurring concerns across UMF microsites and similar publications:
   easy static-content access walls using Microsoft, Google or GitHub login;
   comments first, with potential structured interaction using UMF actions.
@@ -73,7 +73,7 @@ access remains later work. Public documentation with protected collaboration
 is the selected implementation approach. Private feedback and a maintainer
 inbox implement the proposed feedback workflow; no automatic external issue
 creation or notification is authorized. The existing untracked `microsite/`
-Novirhyza landing-page draft is unrelated and must remain untouched.
+Novirhiza landing-page draft is unrelated and must remain untouched.
 
 ## Maintainer workspace — 2026-11-23
 
@@ -93,3 +93,41 @@ batten application on batten's local host, passing CONTRACT-001's native tests
 through host-neutral ports. The Cloudflare profile stays as it is. Databricks
 hosting with feedback and the workspace (CB2) and thread migration (CB3) are not
 authorized by this step.
+
+## Alignment answers — 2026-12-25
+
+The owner answered five of the questions in the 2026-12-24 alignment
+(`06-iterate/alignment-2026-12-24.md`). Answers are quoted; how they were
+applied follows each one.
+
+- Shipped features: "Yes, accept what shipped".
+  Applied as: FEAT-001, FEAT-005, FEAT-007 and FEAT-008 accepted; FEAT-002,
+  FEAT-003, FEAT-004 and the PRD accepted for the shipped scope, with each
+  unbuilt requirement listed as open; FEAT-006 stays draft.
+- Hide, edit and export: "Hide next, edit and export later".
+  Applied as: comment hiding is the next discussion scope; editing and
+  export/retention stay open for later.
+- Read-only members: "Build it now".
+  Applied as: the read-only tier of US-003-AC1 is queued for design, contract
+  and implementation.
+- Cloudflare microsite: "Yes, after PR 12 merges".
+  Applied as: the HELIX rollout is prepared offline. AGENTS.md still requires
+  separate authorization for each production apply, secret access and
+  migration, so no live operation runs without the owner's go-ahead.
+- Order: "Cloudflare rollout first".
+  Applied as: the Cloudflare rollout comes before further batten work.
+
+Not answered, and not decided: which structured action comes first and on which
+host (alignment question 5), and whether organization and precedent-site names
+may stay in governed documents (alignment question 7).
+
+## Namespace spelling — 2026-12-25
+
+The owner: "We need to pick one. It's a made up word, so check the spelling
+based on roots and use that. If inconclusive, use the spelling that's more
+embedded and minimizes change risk".
+
+Applied as: the coordinating agent checked the roots, Latin *novus* and Greek
+*rhiza*, and chose **Novirhiza**. Prose uses that spelling. Code identifiers that
+name batten packages or the stored UMF model id change only after batten
+publishes renamed releases.

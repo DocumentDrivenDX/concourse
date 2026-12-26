@@ -62,7 +62,7 @@ Documented means vendor statement; none is an executed Concourse support claim.
 | Explicit UMF host boundary | Richer interactions can preserve declared meaning | Requires exact host qualification |
 
 **Positioning**: Concourse joins managed access, contextual discussion and
-UMF-described participation for Novirhyza publication owners.
+UMF-described participation for Novirhiza publication owners.
 
 ## Strategic Implications
 
