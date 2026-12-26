@@ -48,7 +48,7 @@ upgrading the Worker. See [release notes](docs/helix/05-deploy/release-0.2.0.md)
 
 ## Development
 
-Use Bun 1.4.3 for development. Node 22+ runs the supported Miniflare harness.
+Use Bun 1.5.0 for development. Node 22+ runs the supported Miniflare harness.
 
 ```sh
 bun install --frozen-lockfile
