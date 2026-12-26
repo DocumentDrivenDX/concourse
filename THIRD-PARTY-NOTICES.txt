@@ -1,6 +1,6 @@
 Bundled third-party software
 
-jose 6.2.14
+jose 6.3.1
 
 The MIT License (MIT)
 
