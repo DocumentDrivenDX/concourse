@@ -25,7 +25,7 @@
     "site:digests": "bun scripts/site-digests.ts"
   },
   "dependencies": {
-    "jose": "6.2.14"
+    "jose": "6.3.1"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.12",
